@@ -1,0 +1,32 @@
+{
+  "contract_id": "user_service_v1",
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": 123,
+        "active": true
+      }
+    },
+    "response_time_ms": 135,
+    "timestamp": "2026-08-24T12:25:00Z"
+  },
+  "expected_adjudication": {
+    "status": "NON_COMPLIANT",
+    "violations": [
+      {
+        "rule_type": "DETERMINISTIC",
+        "requirement_id": "det_field_missing_email",
+        "observed": "Required field 'email' is missing in response body",
+        "severity": "HIGH"
+      }
+    ]
+  }
+}

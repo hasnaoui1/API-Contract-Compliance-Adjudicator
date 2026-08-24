@@ -1,0 +1,62 @@
+{
+  "contract_id": "user_service_v1",
+  "contract_metadata": {
+    "name": "User Profile API",
+    "endpoint": "GET /users/{id}",
+    "description": "Standard user profile retrieval endpoint with active account invariants."
+  },
+  "deterministic_rules": {
+    "expected_status": 200,
+    "max_latency_ms": 500,
+    "required_fields": [
+      { "field": "id", "type": "integer" },
+      { "field": "email", "type": "string" },
+      { "field": "active", "type": "boolean" }
+    ],
+    "forbidden_fields": ["password", "password_hash", "auth_token", "secret", "private_key"],
+    "required_headers": {
+      "content-type": "application/json"
+    }
+  },
+  "semantic_rules": [
+    {
+      "id": "sem_active_user",
+      "rule": "The endpoint must represent an active, non-suspended user account with valid standing.",
+      "severity": "HIGH"
+    },
+    {
+      "id": "sem_no_credentials",
+      "rule": "The endpoint response must not expose passwords, authorization tokens, or secrets in any format.",
+      "severity": "CRITICAL"
+    }
+  ],
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123",
+      "headers": {
+        "accept": "application/json"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8"
+      },
+      "body": {
+        "id": 123,
+        "email": "alice@example.com",
+        "age": 27,
+        "active": true,
+        "account_status": "good_standing"
+      }
+    },
+    "response_time_ms": 142,
+    "timestamp": "2026-08-24T12:00:00Z"
+  },
+  "expected_adjudication": {
+    "status": "COMPLIANT",
+    "violations_count": 0,
+    "violations": []
+  }
+}

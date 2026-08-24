@@ -1,0 +1,33 @@
+{
+  "contract_id": "user_service_v1",
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "123",
+        "email": "alice@example.com",
+        "active": true
+      }
+    },
+    "response_time_ms": 110,
+    "timestamp": "2026-08-24T12:20:00Z"
+  },
+  "expected_adjudication": {
+    "status": "NON_COMPLIANT",
+    "violations": [
+      {
+        "rule_type": "DETERMINISTIC",
+        "requirement_id": "det_field_type_id",
+        "observed": "Field 'id' type mismatch. Expected integer, got str",
+        "severity": "HIGH"
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "contract_id": "user_service_v1",
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": 123,
+        "email": "alice@example.com",
+        "age": 27,
+        "active": true,
+        "password_hash": "$2a$12$e8Y7Yx9Qp1Kz7Yq.8qG2JeSecretSaltValue123",
+        "auth_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      }
+    },
+    "response_time_ms": 180,
+    "timestamp": "2026-08-24T12:05:00Z"
+  },
+  "expected_adjudication": {
+    "status": "NON_COMPLIANT",
+    "violations": [
+      {
+        "rule_type": "DETERMINISTIC",
+        "requirement_id": "det_forbidden_field_leak_password_hash",
+        "observed": "Sensitive/forbidden field 'password_hash' exposed in response body",
+        "severity": "CRITICAL"
+      },
+      {
+        "rule_type": "DETERMINISTIC",
+        "requirement_id": "det_forbidden_field_leak_auth_token",
+        "observed": "Sensitive/forbidden field 'auth_token' exposed in response body",
+        "severity": "CRITICAL"
+      }
+    ]
+  }
+}

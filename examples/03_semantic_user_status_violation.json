@@ -1,0 +1,36 @@
+{
+  "contract_id": "user_service_v1",
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": 123,
+        "email": "alice@example.com",
+        "active": true,
+        "account_state": "permanently_suspended_for_fraud",
+        "lock_reason": "Terms of service violation"
+      }
+    },
+    "response_time_ms": 160,
+    "timestamp": "2026-08-24T12:10:00Z"
+  },
+  "expected_adjudication": {
+    "status": "NON_COMPLIANT",
+    "violations": [
+      {
+        "rule_type": "SEMANTIC",
+        "requirement_id": "sem_active_user",
+        "observed": "User profile state contains 'permanently_suspended_for_fraud'",
+        "reasoning": "Even though HTTP status is 200 and boolean active flag is true, the contextual payload indicates the account is suspended.",
+        "severity": "HIGH"
+      }
+    ]
+  }
+}

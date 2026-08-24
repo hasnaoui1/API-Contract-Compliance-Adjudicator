@@ -1,0 +1,32 @@
+{
+  "contract_id": "user_service_v1",
+  "evidence": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.example.com/users/123"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": 123,
+        "email": "alice@example.com",
+        "active": true
+      }
+    },
+    "timestamp": "2026-08-24T12:15:00Z"
+  },
+  "expected_adjudication": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "violations": [
+      {
+        "rule_type": "DETERMINISTIC",
+        "requirement_id": "det_latency_missing",
+        "observed": "Requirement requires latency <= 500ms, but response_time_ms was omitted from evidence",
+        "severity": "HIGH"
+      }
+    ]
+  }
+}

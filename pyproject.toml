@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-contract-compliance-adjudicator"
+version = "1.0.0"
+description = "GenLayer Intelligent Contract primitive for deterministic and semantic API contract compliance adjudication."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "GenLayer Builder" }]
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

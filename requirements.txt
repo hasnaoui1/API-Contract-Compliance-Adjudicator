@@ -1,0 +1,9 @@
+# GenLayer Python SDK & Testing Suite
+genlayer-py @ git+https://github.com/genlayerlabs/genlayer-py@v0.18
+genlayer-test @ git+https://github.com/genlayerlabs/genlayer-testing-suite@v0.29
+genvm-linter @ git+https://github.com/genlayerlabs/genvm-linter@main
+
+# Standard Test & Tooling Dependencies
+pytest>=8.0.0
+requests>=2.31.0
+python-dotenv>=1.0.1
